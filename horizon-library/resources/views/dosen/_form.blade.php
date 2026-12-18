@@ -1,0 +1,8 @@
+<div class="form-grid">
+    <div class="field field-wide"><label for="id_user">Akun pengguna</label><select id="id_user" name="id_user" required><option value="">Pilih akun</option>@foreach($users as $user)<option value="{{ $user->id_user }}" @selected(old('id_user', $dosen->id_user ?? '') == $user->id_user)>{{ $user->nama }} · {{ $user->email }}</option>@endforeach</select>@error('id_user')<span class="field-error">{{ $message }}</span>@enderror</div>
+    <div class="field"><label for="NIDN">NIDN</label><input id="NIDN" name="NIDN" value="{{ old('NIDN', $dosen->NIDN ?? '') }}" required maxlength="255">@error('NIDN')<span class="field-error">{{ $message }}</span>@enderror</div>
+    <div class="field"><label for="nama">Nama</label><input id="nama" name="nama" value="{{ old('nama', $dosen->nama ?? '') }}" required maxlength="255"></div>
+    <div class="field"><label for="prodi">Program studi</label><input id="prodi" name="prodi" value="{{ old('prodi', $dosen->prodi ?? '') }}" required maxlength="255"></div>
+    <div class="field"><label for="status">Status</label><input id="status" name="status" value="{{ old('status', $dosen->status ?? 'aktif') }}" required maxlength="255"></div>
+</div>
+<div class="form-actions"><a class="button button-light" href="{{ route('dosen.index') }}">Batal</a><button class="button button-gold" type="submit">{{ isset($dosen) ? 'Simpan Perubahan' : 'Simpan Dosen' }}</button></div>

@@ -1,0 +1,9 @@
+<div class="form-grid">
+    <div class="field field-wide"><label for="id_user">Akun pengguna</label><select id="id_user" name="id_user" required><option value="">Pilih akun</option>@foreach($users as $user)<option value="{{ $user->id_user }}" @selected(old('id_user', $mahasiswa->id_user ?? '') == $user->id_user)>{{ $user->nama }} · {{ $user->email }}</option>@endforeach</select>@error('id_user')<span class="field-error">{{ $message }}</span>@enderror</div>
+    <div class="field"><label for="NIM">NIM</label><input id="NIM" name="NIM" value="{{ old('NIM', $mahasiswa->NIM ?? '') }}" required maxlength="16" inputmode="numeric" pattern="[0-9]{16}">@error('NIM')<span class="field-error">{{ $message }}</span>@enderror</div>
+    <div class="field"><label for="nama">Nama</label><input id="nama" name="nama" value="{{ old('nama', $mahasiswa->nama ?? '') }}" required maxlength="255">@error('nama')<span class="field-error">{{ $message }}</span>@enderror</div>
+    <div class="field"><label for="prodi">Program studi</label><input id="prodi" name="prodi" value="{{ old('prodi', $mahasiswa->prodi ?? '') }}" required maxlength="255"></div>
+    <div class="field"><label for="angkatan">Angkatan</label><input id="angkatan" name="angkatan" value="{{ old('angkatan', $mahasiswa->angkatan ?? '') }}" required maxlength="255"></div>
+    <div class="field"><label for="status">Status</label><input id="status" name="status" value="{{ old('status', $mahasiswa->status ?? 'aktif') }}" required maxlength="255"></div>
+</div>
+<div class="form-actions"><a class="button button-light" href="{{ route('mahasiswa.index') }}">Batal</a><button class="button button-gold" type="submit">{{ isset($mahasiswa) ? 'Simpan Perubahan' : 'Simpan Mahasiswa' }}</button></div>
